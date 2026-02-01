@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVG Drawing</title>
+    <style>
+        svg {
+            border: 2px solid black;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<svg id="svgBox" width="600" height="400"></svg>
+
+<script>
+    const svg = document.getElementById("svgBox");
+
+    let draw = false;
+    let prevX = 0;
+    let prevY = 0;
+
+    
+    svg.addEventListener("mousedown", function (e) {
+        draw = true;
+        prevX = e.offsetX;
+        prevY = e.offsetY;
+    });
+
+   
+    svg.addEventListener("mousemove", function (e) {
+        if (!draw) return;
+
+        let line = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line"
+        );
+
+        line.setAttribute("x1", prevX);
+        line.setAttribute("y1", prevY);
+        line.setAttribute("x2", e.offsetX);
+        line.setAttribute("y2", e.offsetY);
+        line.setAttribute("stroke", "black");
+        line.setAttribute("stroke-width", "2");
+
+        svg.appendChild(line);
+
+        prevX = e.offsetX;
+        prevY = e.offsetY;
+    });
+
+   
+    svg.addEventListener("mouseup", function () {
+        draw = false;
+    });
+
+    
+    svg.addEventListener("mouseleave", function () {
+        draw = false;
+    });
+</script>
+
+</body>
+</html>
